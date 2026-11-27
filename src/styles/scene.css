@@ -1,0 +1,75 @@
+/* ---------- timeline ---------- */
+.timeline { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 10px 16px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; backdrop-filter: blur(14px); }
+.tl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.transport { display: inline-flex; gap: 3px; }
+.t-btn { width: 30px; height: 28px; display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--text); cursor: pointer; transition: border-color 0.15s; }
+.t-btn:hover { border-color: var(--line-strong); }
+.t-btn.primary { width: 40px; background: var(--cyan); border-color: var(--cyan); color: #04121A; }
+.t-btn.primary .icon { fill: currentColor; }
+.tl-scenario { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.status-pill { font-size: 10px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--cyan); }
+.status-pill[data-kind='replay'] { color: var(--fine); border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); }
+.status-pill[data-kind='paused'] { color: var(--muted); border-color: var(--line); }
+.status-pill[data-kind='revoxelized'] { color: var(--amber); border-color: rgba(255, 181, 71, 0.4); }
+.status-pill[data-kind='live'] { animation: pulse 1.2s ease-in-out infinite; }
+.tl-prox { margin-left: auto; font-size: 12px; }
+.tl-time { font-size: 12px; }
+.tl-bar .nf-input { flex: none; width: 58px; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+.tl-graph { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; }
+.tl-axis { position: relative; font-family: var(--mono); font-size: 9.5px; color: var(--dim); }
+.tl-axis span { position: absolute; right: 0; transform: translateY(-50%); }
+.tl-axis .tl-axis-unit { top: 7px; }
+.tl-plot { position: relative; cursor: crosshair; touch-action: none; }
+.tl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.tl-marker { position: absolute; top: 0; transform: translateX(-50%); height: 15px; padding: 0 4px; font-family: var(--mono); font-size: 9.5px; line-height: 13px; white-space: nowrap; color: var(--fine); background: rgba(0, 0, 0, 0.85); border: 1px solid transparent; border-radius: 4px; cursor: pointer; transition: transform 0.12s, color 0.12s; }
+.tl-marker:hover { color: #fff; border-color: var(--line-strong); transform: translateX(-50%) scale(1.12); }
+.m-interaction_region, .m-near_robot, .m-critical_proximity { color: var(--amber); }
+.m-contact_candidate { color: var(--contact); }
+.tl-hover { position: absolute; bottom: 8px; transform: translateX(-50%); padding: 2px 7px; font-size: 10.5px; white-space: nowrap; color: var(--text); background: rgba(0, 0, 0, 0.9); border: 1px solid var(--line-strong); border-radius: 6px; pointer-events: none; }
+.disclaimer { text-align: center; font-size: 10px; color: var(--dim); letter-spacing: 0.04em; }
+
+/* ---------- 3D labels ---------- */
+.axis-label { font-family: var(--mono); font-size: 11px; pointer-events: none; white-space: nowrap; opacity: 0.85; }
+.measure-label div { font-family: var(--mono); font-size: 11px; white-space: nowrap; background: rgba(0, 0, 0, 0.78); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; pointer-events: none; }
+.cell-annotation div { display: flex; flex-direction: column; gap: 2px; font-family: var(--mono); font-size: 10.5px; white-space: nowrap; background: rgba(0, 0, 0, 0.82); border: 1px solid rgba(255, 255, 255, 0.35); border-left: 2px solid var(--fine); padding: 6px 9px; border-radius: 4px; color: var(--text); pointer-events: none; transform: translateY(-100%); }
+.cell-annotation b { color: var(--fine); font-weight: 500; }
+.cell-annotation span { color: var(--muted); }
+.dim-label div { display: flex; flex-direction: column; align-items: center; padding: 2px 7px; font-family: var(--mono); white-space: nowrap; background: rgba(0, 0, 0, 0.85); border: 1px solid var(--measure); border-radius: 6px; pointer-events: none; }
+.dim-label b { color: var(--measure); font-size: 12px; font-weight: 500; }
+.dim-label span { color: var(--muted); font-size: 10px; }
+.dim-label.pending div { border-style: dashed; }
+.comparing .measure-label, .comparing .cell-annotation, .comparing .axis-label, .comparing .dim-label { display: none; }
+
+/* ---------- intro ---------- */
+.intro { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 8vw; background: linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 38%, rgba(0, 0, 0, 0) 62%); pointer-events: none; }
+.intro-copy { max-width: 520px; pointer-events: auto; animation: rise 1.4s ease both; }
+.brand-large { letter-spacing: 0.5em; font-size: 13px; color: var(--cyan); margin-bottom: 26px; }
+.intro h1 { font-size: 54px; font-weight: 300; letter-spacing: -0.025em; margin: 0 0 22px; line-height: 1.04; }
+.intro .lead { font-size: 17px; line-height: 1.55; margin: 0 0 14px; font-weight: 300; }
+.intro .secondary { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin: 0 0 34px; }
+.cta { background: transparent; color: var(--fine); border: 1px solid rgba(255, 255, 255, 0.55); padding: 13px 24px; border-radius: 999px; font-size: 14px; cursor: pointer; letter-spacing: 0.04em; animation: rise 1.2s 1.6s ease both; }
+.cta:hover { background: rgba(182, 242, 58, 0.12); border-color: var(--cyan); }
+.intro-foot { margin-top: 48px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.06em; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- presentation, comparison, toast ---------- */
+.chapter { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); text-align: center; pointer-events: none; max-width: 760px; }
+.chapter-index { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--cyan); margin-bottom: 10px; }
+.chapter-title { font-size: 38px; font-weight: 300; letter-spacing: -0.02em; animation: rise 0.9s ease both; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6); }
+.chapter-caption { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.5; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8); animation: rise 0.9s 0.25s ease both; }
+.chapter-hint { font-size: 10.5px; color: var(--dim); margin-top: 18px; letter-spacing: 0.06em; }
+.chapter.final { bottom: 42%; }
+.chapter.final .chapter-title { font-size: 46px; letter-spacing: 0.24em; }
+.chapter.final .chapter-caption { font-size: 18px; color: var(--text); }
+
+.compare-labels { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: 1fr 1fr; }
+.compare-labels > div { padding-top: 130px; display: flex; flex-direction: column; gap: 4px; }
+.compare-labels > div:first-child { align-items: flex-end; padding-right: 28px; text-align: right; }
+.compare-labels > div:nth-child(2) { align-items: flex-start; padding-left: 28px; }
+.compare-labels b { font-weight: 500; letter-spacing: 0.06em; font-size: 13px; }
+.compare-labels span { color: var(--muted); font-size: 11.5px; }
+.compare-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--line-strong); }
+
+.toast { position: absolute; top: 132px; left: 50%; z-index: 50; transform: translateX(-50%); background: var(--panel-solid); border: 1px solid var(--line-strong); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 12px; animation: rise 0.3s ease both; pointer-events: none; }
